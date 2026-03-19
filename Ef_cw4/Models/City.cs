@@ -13,9 +13,9 @@ namespace Ef_cw4.Models
         public string Name { get; set; } = default!;
 
         public int CountryId { get; set; }
-        public Country Country { get; set; } = default!;
+        public virtual Country Country { get; set; } = default!;
 
-        public ICollection<Studio> Studios { get; set; } = new List<Studio>();
+        public virtual ICollection<Studio> Studios { get; set; } = new List<Studio>();
 
 
     }

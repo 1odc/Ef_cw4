@@ -21,7 +21,8 @@ namespace Ef_cw4.Data
             string connStr = configurationRoot.GetConnectionString("Default") ??
                 throw new InvalidOperationException("You should provide default connection string");
             optionsBuilder.UseSqlServer(connStr);
-            optionsBuilder.LogTo(((str) => Debug.WriteLine(str)));
+            optionsBuilder.UseLazyLoadingProxies(true);
+            optionsBuilder.LogTo((str) => Debug.WriteLine(str));
             DbContextOptions<GamesContext> options = optionsBuilder.Options;
             GamesContext gamesContext = new GamesContext(options);
             return gamesContext;
